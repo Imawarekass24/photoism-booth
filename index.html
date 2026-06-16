@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Imawar x Idol Photoism Booth</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #1f1c2c 0%, #928dab 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 30px;
+            margin: 0;
+            color: white;
+        }
+        
+        .control-panel {
+            background: rgba(255, 255, 255, 0.15);
+            padding: 20px;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            margin-bottom: 25px;
+            text-align: center;
+        }
+
+        input[type="file"] { margin: 10px 0; display: block; color: #fff; }
+
+        .photoism-strip {
+            background-color: #ffffff;
+            width: 300px;
+            padding: 20px 18px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.5);
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .strip-header {
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 5px;
+            margin-bottom: 2px;
+        }
+        .brand { font-size: 0.8rem; font-weight: 900; color: #000; font-style: italic; text-transform: lowercase; }
+        .artist { font-size: 0.9rem; font-weight: bold; color: #000; letter-spacing: 1px; }
+
+        .frame-box {
+            width: 264px;
+            height: 176px;
+            display: flex;
+            background-color: #e0e0e0;
+            overflow: hidden;
+        }
+
+        .sisi-kamu, .sisi-idol {
+            width: 50%;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .strip-footer {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-top: 8px;
+        }
+        .barcode-line {
+            width: 140px;
+            height: 14px;
+            background: repeating-linear-gradient(90deg, #000, #000 2px, #fff 2px, #fff 5px);
+            margin-bottom: 6px;
+        }
+        .watermark {
+            color: #444;
+            font-size: 0.6rem;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="control-panel">
+        <h3>💚 Imawar Photoism Generator</h3>
+        <p>Upload 4 foto terbaikmu secara berurutan:</p>
+        <input type="file" onchange="loadKamu(event, 'kamu1')">
+        <input type="file" onchange="loadKamu(event, 'kamu2')">
+        <input type="file" onchange="loadKamu(event, 'kamu3')">
+        <input type="file" onchange="loadKamu(event, 'kamu4')">
+    </div>
+
+    <div class="photoism-strip">
+        <div class="strip-header">
+            <div class="brand">photoism</div>
+            <div class="artist">STAR STUDIO</div>
+        </div>
+
+        <!-- SLOT 1 -->
+        <div class="frame-box">
+            <div class="sisi-idol"><img src="m1.jpg"></div>
+            <div class="sisi-kamu"><img id="kamu1" src="https://via.placeholder.com/132x176/f5f5f5/aaa?text=Foto+Kamu"></div>
+        </div>
+
+        <!-- SLOT 2 -->
+        <div class="frame-box">
+            <div class="sisi-idol"><img src="m2.jpg"></div>
+            <div class="sisi-kamu"><img id="kamu2" src="https://via.placeholder.com/132x176/f5f5f5/aaa?text=Foto+Kamu"></div>
+        </div>
+
+        <!-- SLOT 3 -->
+        <div class="frame-box">
+            <div class="sisi-idol"><img src="m3.jpg"></div>
+            <div class="sisi-kamu"><img id="kamu3" src="https://via.placeholder.com/132x176/f5f5f5/aaa?text=Foto+Kamu"></div>
+        </div>
+
+        <!-- SLOT 4 -->
+        <div class="frame-box">
+            <div class="sisi-idol"><img src="m4.jpg"></div>
+            <div class="sisi-kamu"><img id="kamu4" src="https://via.placeholder.com/132x176/f5f5f5/aaa?text=Foto+Kamu"></div>
+        </div>
+
+        <div class="strip-footer">
+            <div class="barcode-line"></div>
+            <div class="watermark">KEEP YOURSELF ALIVE AT IMAWARSTUDIO</div>
+        </div>
+    </div>
+
+    <script>
+        function loadKamu(event, idSlot) {
+            const img = document.getElementById(idSlot);
+            img.src = URL.createObjectURL(event.target.files[0]);
+            img.onload = function() {
+                URL.revokeObjectURL(img.src);
+            }
+        }
+    </script>
+
+</body>
+</html>
