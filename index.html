@@ -76,29 +76,33 @@
             width: 264px;
             height: 176px;
             display: flex;
-            background-color: #e0e0e0;
+            background-color: #21aebd; /* Pengaman warna background box */
             overflow: hidden;
         }
 
-        /* Pembagian Sisi Frame */
         .sisi-idol {
             width: 50%;
             height: 100%;
             overflow: hidden;
         }
 
-        /* Latar Belakang Slot Foto Kamu Diubah Jadi Biru Senada */
+        /* WARNA BACKGROUND DI SINI: Sudah disamakan dengan Biru Toska Junkyu */
         .sisi-kamu {
             width: 50%;
             height: 100%;
             overflow: hidden;
-            background-color: #4ba3e3; 
+            background-color: #21aebd !important; 
         }
 
         img {
             width: 100%;
             height: 100%;
             object-fit: cover;
+        }
+        
+        /* Mengatur agar saat foto kosong tidak memunculkan kotak abu-abu internet */
+        .sisi-kamu img[src*="placeholder"] {
+            opacity: 0;
         }
 
         .strip-footer {
@@ -132,11 +136,9 @@
         <input type="file" onchange="loadKamu(event, 'kamu3')">
         <input type="file" onchange="loadKamu(event, 'kamu4')">
         
-        <!-- Tombol Download -->
         <button class="btn-download" onclick="downloadStrip()">📸 Download Hasil Foto</button>
     </div>
 
-    <!-- Area Strip yang akan di-download -->
     <div class="photoism-strip" id="photoismStrip">
         <div class="strip-header">
             <div class="brand">photoism</div>
@@ -146,25 +148,25 @@
         <!-- SLOT 1 -->
         <div class="frame-box">
             <div class="sisi-idol"><img src="m1.jpg"></div>
-            <div class="sisi-kamu"><img id="kamu1" src="https://via.placeholder.com/132x176/f5f5f5/aaa?text=Foto+Kamu"></div>
+            <div class="sisi-kamu"><img id="kamu1" src="https://via.placeholder.com/132x176/21aebd/21aebd"></div>
         </div>
 
         <!-- SLOT 2 -->
         <div class="frame-box">
             <div class="sisi-idol"><img src="m2.jpg"></div>
-            <div class="sisi-kamu"><img id="kamu2" src="https://via.placeholder.com/132x176/f5f5f5/aaa?text=Foto+Kamu"></div>
+            <div class="sisi-kamu"><img id="kamu2" src="https://via.placeholder.com/132x176/21aebd/21aebd"></div>
         </div>
 
         <!-- SLOT 3 -->
         <div class="frame-box">
             <div class="sisi-idol"><img src="m3.jpg"></div>
-            <div class="sisi-kamu"><img id="kamu3" src="https://via.placeholder.com/132x176/f5f5f5/aaa?text=Foto+Kamu"></div>
+            <div class="sisi-kamu"><img id="kamu3" src="https://via.placeholder.com/132x176/21aebd/21aebd"></div>
         </div>
 
         <!-- SLOT 4 -->
         <div class="frame-box">
             <div class="sisi-idol"><img src="m4.jpg"></div>
-            <div class="sisi-kamu"><img id="kamu4" src="https://via.placeholder.com/132x176/f5f5f5/aaa?text=Foto+Kamu"></div>
+            <div class="sisi-kamu"><img id="kamu4" src="https://via.placeholder.com/132x176/21aebd/21aebd"></div>
         </div>
 
         <div class="strip-footer">
@@ -176,16 +178,15 @@
     <script>
         function loadKamu(event, idSlot) {
             const img = document.getElementById(idSlot);
+            img.style.opacity = "1"; // Munculkan foto ketika user upload
             img.src = URL.createObjectURL(event.target.files[0]);
             img.onload = function() {
                 URL.revokeObjectURL(img.src);
             }
         }
 
-        // Fungsi Otomatis Download Gambar Strip
         function downloadStrip() {
             const strip = document.getElementById('photoismStrip');
-            
             html2canvas(strip, {
                 useCORS: true,
                 scale: 2 
