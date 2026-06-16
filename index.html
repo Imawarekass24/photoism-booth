@@ -3,7 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Imawar x Idol Photoism Booth</title>
+    <title>Imawar x Junkyu Photoism Booth</title>
+    <!-- Memanggil html2canvas untuk fitur download gambar -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
     <style>
         body {
             font-family: 'Segoe UI', sans-serif;
@@ -24,9 +26,29 @@
             border: 1px solid rgba(255, 255, 255, 0.2);
             margin-bottom: 25px;
             text-align: center;
+            max-width: 90%;
         }
 
         input[type="file"] { margin: 10px 0; display: block; color: #fff; }
+
+        /* Tombol Download Premium */
+        .btn-download {
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            font-size: 1rem;
+            font-weight: bold;
+            border-radius: 25px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+            margin-top: 15px;
+        }
+        .btn-download:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(56, 239, 125, 0.4);
+        }
 
         .photoism-strip {
             background-color: #ffffff;
@@ -100,9 +122,13 @@
         <input type="file" onchange="loadKamu(event, 'kamu2')">
         <input type="file" onchange="loadKamu(event, 'kamu3')">
         <input type="file" onchange="loadKamu(event, 'kamu4')">
+        
+        <!-- Tombol Download Baru -->
+        <button class="btn-download" onclick="downloadStrip()">📸 Download Hasil Foto</button>
     </div>
 
-    <div class="photoism-strip">
+    <!-- Area Strip yang akan di-download -->
+    <div class="photoism-strip" id="photoismStrip">
         <div class="strip-header">
             <div class="brand">photoism</div>
             <div class="artist">STAR STUDIO</div>
@@ -145,6 +171,22 @@
             img.onload = function() {
                 URL.revokeObjectURL(img.src);
             }
+        }
+
+        // Fungsi Otomatis Download Gambar Strip
+        function downloadStrip() {
+            const strip = document.getElementById('photoismStrip');
+            
+            // Mengubah element HTML strip menjadi canvas gambar
+            html2canvas(strip, {
+                useCORS: true, // Supaya gambar dari link eksternal/placeholder aman ter-render
+                scale: 2 // Meningkatkan kualitas gambar download agar tidak pecah/blur
+            }).then(canvas => {
+                const link = document.createElement('a');
+                link.download = 'Photoism-Junkyu-Imawar.png'; // Nama file pas ke-download
+                link.href = canvas.toDataURL('image/png');
+                link.click();
+            });
         }
     </script>
 
