@@ -80,10 +80,19 @@
             overflow: hidden;
         }
 
-        .sisi-kamu, .sisi-idol {
+        /* Pembagian Sisi Frame */
+        .sisi-idol {
             width: 50%;
             height: 100%;
             overflow: hidden;
+        }
+
+        /* Latar Belakang Slot Foto Kamu Diubah Jadi Biru Senada */
+        .sisi-kamu {
+            width: 50%;
+            height: 100%;
+            overflow: hidden;
+            background-color: #4ba3e3; 
         }
 
         img {
@@ -123,7 +132,7 @@
         <input type="file" onchange="loadKamu(event, 'kamu3')">
         <input type="file" onchange="loadKamu(event, 'kamu4')">
         
-        <!-- Tombol Download Baru -->
+        <!-- Tombol Download -->
         <button class="btn-download" onclick="downloadStrip()">📸 Download Hasil Foto</button>
     </div>
 
@@ -177,13 +186,12 @@
         function downloadStrip() {
             const strip = document.getElementById('photoismStrip');
             
-            // Mengubah element HTML strip menjadi canvas gambar
             html2canvas(strip, {
-                useCORS: true, // Supaya gambar dari link eksternal/placeholder aman ter-render
-                scale: 2 // Meningkatkan kualitas gambar download agar tidak pecah/blur
+                useCORS: true,
+                scale: 2 
             }).then(canvas => {
                 const link = document.createElement('a');
-                link.download = 'Photoism-Junkyu-Imawar.png'; // Nama file pas ke-download
+                link.download = 'Photoism-Junkyu-Imawar.png';
                 link.href = canvas.toDataURL('image/png');
                 link.click();
             });
